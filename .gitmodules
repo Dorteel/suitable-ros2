@@ -1,0 +1,6 @@
+[submodule "experiment"]
+	path = experiment
+	url = https://github.com/Dorteel/suitable-ros2-experiments.git
+[submodule "dashboard"]
+	path = dashboard
+	url = https://github.com/Dorteel/suitable-ros2-dashboard.git
