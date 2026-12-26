@@ -1,7 +1,7 @@
 # Suit Up
 
 - The agent builds and operates a ROS 2 cognitive architecture to map a room.
-- The pilot has no deadline.
+- The game has no deadline.
 
 ## Workspace
 

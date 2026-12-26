@@ -2,7 +2,7 @@
 
 - You choose the architecture.
 - You may reuse existing software.
-- You use only the resources assigned to this trial.
+- You use only the resources assigned to this game.
 
 ## Infrastructure
 
