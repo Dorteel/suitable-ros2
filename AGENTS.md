@@ -19,6 +19,7 @@
 
 ## Engineering
 
+- You aim for an explainable and human-readable cognitive architecture.
 - You name variables, functions, nodes and interfaces so their purpose is clear.
 - You explain design choices and algorithms in plain language alongside the code throughout the package.
 - You use hierarchical ROS 2 namespaces with a distinct namespace for each level of abstraction.
