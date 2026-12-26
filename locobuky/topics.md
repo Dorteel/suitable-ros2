@@ -1,6 +1,6 @@
 # LoCoBuky topic inventory
 
-A six-second sample before the game. Counts refer to received messages. Command routes were inspected without moving the robot.
+A six-second sample before the experiment. Counts refer to received messages. Command routes were inspected without moving the robot.
 
 ## ROS 2 workstation
 

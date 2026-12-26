@@ -1,6 +1,6 @@
 # LoCoBuky operator setup
 
-The robot runs ROS 1 Noetic. The workstation runs the existing `locobot_bridge`, ROS 2 Jazzy, the dashboard and Claude. The agent needs only the independent ROS 2 workspace.
+The robot runs ROS 1 Noetic. The workstation runs the existing `locobot_bridge`, ROS 2 Jazzy, the dashboard and the agent. The workstation requires Git, Node.js 18.18+ and npm.
 
 ## Robot terminal
 
@@ -12,7 +12,7 @@ The robot already has `~/suitable.sh`. For another identically configured robot,
 
 ## Workstation terminal
 
-Run the [parent quickstart](../README.md). The launchers use the operator's prebuilt bridge bundle in `../.infrastructure` relative to the parent repository. To use it elsewhere, set `SUITABLE_BRIDGE_DIR` to its absolute path. Its `setup.bash` and `start.bash` must point to the current robot. This Git checkout alone does not install ROS, hardware drivers or the bridge build.
+Run the [setup commands](../experiment.md). The launchers use the operator's prebuilt bridge bundle in `../.infrastructure` relative to the parent repository. To use it elsewhere, set `SUITABLE_BRIDGE_DIR` to its absolute path. Its `setup.bash` and `start.bash` must point to the current robot. This Git checkout alone does not install ROS, hardware drivers or the bridge build.
 
 `./locobuky/bridge.sh` reuses the active user service. If stopped, it checks for competing publishers and bridges before starting one instance. It samples the graph without issuing commands, requires advancing RGB, calibration, head feedback and odometry, and writes `runs/topics.md` locally. Compare with the [reference inventory](topics.md).
 
