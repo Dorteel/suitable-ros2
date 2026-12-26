@@ -1,14 +1,15 @@
-# Run the experiment
+# Run an experiment
 
-1. [Prepare LoCoBuky](https://github.com/Dorteel/suitable-ros2/tree/suitable-ros2-locobuky/locobuky). Run `~/suitable.sh` over SSH and keep the session open.
-2. On the prepared ROS 2 workstation, run these commands beside `.infrastructure`. Use a unique name for each run.
+1. Prepare the [robot and bridge](https://github.com/Dorteel/suitable-ros2/tree/suitable-ros2-locobuky/locobuky). Verify movement limits and stopping.
+2. On the workstation, choose a unique branch name for each run.
 
 ```bash
-git clone --recurse-submodules --branch suitable-ros2-locobuky https://github.com/Dorteel/suitable-ros2.git
-cd suitable-ros2
-./locobuky/bridge.sh && ./run.sh run-01
+NAME=suitable-ros2-locobuky-model-01
+git clone --single-branch --branch main --no-tags https://github.com/Dorteel/suitable-ros2-experiments.git "$NAME"
+cd "$NAME"
+git switch -c "$NAME"
 ```
 
-3. Open the [live dashboard](http://127.0.0.1:4178/). Verify motion limits and emergency stopping before allowing movement.
-4. Open only the printed workspace in a fresh agent session. Send `prompt.md` verbatim.
-5. [Save the results](results.md) when the experiment ends.
+3. In the [dashboard](https://github.com/Dorteel/suitable-ros2-dashboard#quickstart), select **Connect folder**, paste the path from `pwd` and select **Connect and follow**.
+4. Open only this folder in a fresh agent session. Send the contents of `prompt.md`.
+5. [Save and evaluate the run](results.md).
