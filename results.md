@@ -1,21 +1,16 @@
-# Results
+# Save and evaluate a run
 
-End robot access. Record the model, settings, starting pose, elapsed time, cost and interventions. Score the architecture, segmented map and linked graph separately.
+Each branch in `suitable-ros2-experiments` records one experiment. Keep `main` clean.
 
-From the parent repository, use the same run name and review the files.
-
-```bash
-NAME=suitable-ros2-locobuky-run-01
-git -C "../$NAME" status --short
-git -C "../$NAME" add -- src/suit_up submission
-git -C "../$NAME" diff --cached --stat
-```
-
-Skip the commit if all changes are already committed. Import the run as a local branch.
+From the agent workspace, check the branch and review the files before committing.
 
 ```bash
-git -C "../$NAME" commit -m "Complete $NAME"
-git fetch --no-tags "../$NAME" "refs/heads/$NAME:refs/heads/$NAME"
+git status --short --branch
+git add -- src/suit_up submission
+git diff --cached --stat
+git commit -m "Complete $(git branch --show-current)"
 ```
 
-Keep room data and snapshots private. The [dashboard](https://github.com/Dorteel/suitable-ros2-dashboard/blob/main/GUIDE.md) saves snapshots in `history/$NAME/`. Reopen the timeline with `./run.sh run-01 --resume`.
+Keep runs local until comparisons finish. The repository is public. Review the full branch for private data before publishing it with `git push -u origin HEAD`.
+
+Use `suitable-ros2` for analysis and evaluation. Record the branch, commit, model, settings and starting conditions. Score the architecture, map and knowledge graph separately. Report elapsed time, cost and interventions.

@@ -12,7 +12,7 @@ The robot already has `~/suitable.sh`. For another identically configured robot,
 
 ## Workstation terminal
 
-Run the [setup commands](../experiment.md). The launchers use the operator's prebuilt bridge bundle in `../.infrastructure` relative to the parent repository. To use it elsewhere, set `SUITABLE_BRIDGE_DIR` to its absolute path. Its `setup.bash` and `start.bash` must point to the current robot. This Git checkout alone does not install ROS, hardware drivers or the bridge build.
+In the operator’s LoCoBuky checkout, run `./locobuky/bridge.sh` before opening the agent workspace. The launcher uses the operator's prebuilt bridge bundle in `../.infrastructure` relative to the parent repository. To use it elsewhere, set `SUITABLE_BRIDGE_DIR` to its absolute path. Its `setup.bash` and `start.bash` must point to the current robot. This Git checkout alone does not install ROS, hardware drivers or the bridge build.
 
 `./locobuky/bridge.sh` reuses the active user service. If stopped, it checks for competing publishers and bridges before starting one instance. It samples the graph without issuing commands, requires advancing RGB, calibration, head feedback and odometry, and writes `runs/topics.md` locally. Compare with the [reference inventory](topics.md).
 

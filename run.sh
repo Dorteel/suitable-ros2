@@ -23,7 +23,7 @@ source experiment/environment.bash
 command -v node >/dev/null && command -v npm >/dev/null || fail 'Install Node.js 18.18 or newer and npm.'
 if [[ ! -d dashboard/node_modules/n3 ]]; then (cd dashboard && npm ci --ignore-scripts); fi
 if [[ ${2:-} != --resume ]]; then
-    git clone --single-branch --branch main https://github.com/Dorteel/suitable-ros2-experiments.git "$workspace"
+    git clone --single-branch --branch main --no-tags https://github.com/Dorteel/suitable-ros2-experiments.git "$workspace"
     git -C "$workspace" switch -c "$name" "$pin"
 fi
 for file in room.ply knowledge.ttl; do
