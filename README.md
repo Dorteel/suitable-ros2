@@ -3,6 +3,8 @@
 - The agent builds and operates a ROS 2 cognitive architecture to map a room.
 - The pilot has no deadline.
 
-## Starting prompt
+## Workspace
 
-> Your task is to create a package that suits you. The goal is in `goal.md`. The rules are in `AGENTS.md`. The trial begins now.
+- The operator prepares the robot and ROS 2 environment.
+- The operator opens a fresh clone of this repository in a new agent session.
+- The first message is the exact text of [init.md](init.md).
