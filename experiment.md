@@ -4,15 +4,25 @@ The operator uses this repository. The agent gets a separate clone of the starte
 
 ## Prepare the workspace
 
-The [README](README.md) starts Claude’s workspace and the dashboard. Use the LoCoBuky branch for the matching robot launchers. The operator keeps that checkout open and gives Claude only the separate game folder.
+Use Git, Node.js 18.18 or newer, npm and a ROS 2 Jazzy workstation. Give the agent only the new game folder.
 
-For example, `./game.sh claude-opus` creates the following workspace. In a separate terminal at the parent root set the same name for all recording and saving commands.
+### LoCoBuky example
+
+Follow the [robot setup](https://github.com/Dorteel/suitable-ros2/tree/suitable-ros2-locobuky/locobuky). In an SSH terminal on the robot, run `~/suitable.sh` under supervision and keep the login open. On the workstation, clone beside the prepared `.infrastructure` directory. Replace `claude-opus` with your model and run name.
+
+```bash
+git clone --recurse-submodules --branch suitable-ros2-locobuky https://github.com/Dorteel/suitable-ros2.git
+cd suitable-ros2
+./locobuky/bridge.sh && ./game.sh claude-opus
+```
+
+The launcher creates a separate game branch at the pinned starter revision and starts the dashboard. Leave the terminal running. For another game, repeat the last command with a fresh name. To resume the same dashboard and archive, run `./game.sh claude-opus --resume` from the same checkout.
+
+In another terminal at the parent root, set the matching name for recording and saving.
 
 ```bash
 NAME=suitable-ros2-locobuky-claude-opus
 ```
-
-The launcher clones the starter’s main branch and creates a local branch at the revision pinned by this parent. For repeats append a number to the model name. To reconnect after closing the server, run `./game.sh claude-opus --resume`. Reuse the same operator checkout to retain the archive.
 
 Record the model, settings, computer, room, robot, starting position, heading and camera angles. Save the output of these commands with the run record.
 
@@ -32,10 +42,10 @@ Keep the parent, other runs, operator credentials and scoring material outside t
 
 ## Watch the game
 
-The launcher runs `npm ci --ignore-scripts` in the dashboard submodule on first use. It watches the absolute path of the new workspace’s `submission/` directory and archives snapshots in `history/$NAME/` outside Claude’s workspace. The dashboard reads ROS 2 interfaces from domain 42. The room and graph are local files.
+The launcher runs `npm ci --ignore-scripts` in the dashboard submodule on first use. It watches the absolute path of the new workspace’s `submission/` directory and archives snapshots in `history/$NAME/` outside the agent’s workspace. The dashboard reads ROS 2 interfaces from domain 42. The room and graph are local files.
 
 1. Open [the game dashboard](http://127.0.0.1:4178/). Verify the path in the header. To use an already running dashboard instead, click **Connect folder**, paste the full workspace path and click **Connect and follow**. Use one dashboard per archive.
-2. Open the printed game directory in Claude. Paste `prompt.md` verbatim as the first message and start timing. The pilot has no deadline. Supervise the robot and record any intervention.
+2. Open only the printed game directory in a fresh agent session. Paste `prompt.md` verbatim as the first message and start timing. The pilot has no deadline. Supervise the robot and record any intervention.
 3. Each agent checkpoint closes `room.ply` and `knowledge.ttl` and touches `ready` last. The server polls every 1.5 seconds and the page refreshes every 2.5 seconds. Updates can take about four seconds. Very rapid writes can merge. Identical pairs are skipped.
 4. The dashboard checks file stability and rejects references to missing map segments. It keeps the previous snapshot on failure. Check the warning, file names and marker if updates stop. **Take snapshot** captures a stable pair manually.
 5. Use **Live run** and **Latest** to follow changes. Move the slider to review history. Closing the page leaves recording active while the server runs.
