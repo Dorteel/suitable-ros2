@@ -7,4 +7,4 @@
 
 - The operator prepares the robot and ROS 2 environment.
 - The operator opens a fresh clone of this repository in a new agent session.
-- The first message is the exact text of [init.md](init.md).
+- The first message is the exact text of [prompt.md](prompt.md).
